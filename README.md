@@ -1,6 +1,6 @@
 <picture>
   <source media="(max-width: 600px)" srcset="assets/hero-banner-mobile.svg">
-  <img src="assets/hero-banner.svg" width="100%" alt="Hey, I'm Varsshan. Full-stack developer and aspiring agentic AI engineer in Chennai, India. Building AI systems that understand, reason, and act.">
+  <img src="assets/hero-banner.svg" width="100%" alt="Hey, I'm Varsshan. Agentic AI engineer and full-stack developer in Chennai, India. Building AI systems that understand, reason, and act.">
 </picture>
 
 <p align="center">
@@ -10,14 +10,14 @@
   <a href="#connect">Contact</a>
 </p>
 
-I'm **Amirthavarsshan K (Varsshan)**, a full-stack developer in Chennai, Tamil Nadu, India. I'm studying B.Sc. Computer Science with AI & ML at Bharath Institute of Higher Education and Research (BIHER).
+I'm **Amirthavarsshan K (Varsshan)**, an agentic AI engineer and full-stack developer in Chennai, India. I build tools for students and AI agents. I also study Computer Science with AI & ML at Bharath Institute of Higher Education and Research (BIHER).
 
 I coordinate and write code for [College LMS](https://github.com/BIHER-LMS/College-LMS). Designing three views of the same attendance record for students, lecturers and department heads got me interested in system architecture, access control and backend performance.
 
-With my [Windows MCP server](https://github.com/VarsshanCoder/Custom-Computer-Use-Mcp-Server), I'm exploring how AI agents can verify desktop actions. I'm also learning about agent frameworks and memory-efficient local inference. **My 2029 goal is to become a Forward Deployed Engineer** building agentic AI products alongside their users.
+My [Windows MCP server](https://github.com/VarsshanCoder/Custom-Computer-Use-Mcp-Server) gives agents tools to inspect the desktop, take actions and verify the results. I focus on tool calling, agent orchestration and memory-efficient local inference.
 
 <details>
-<summary>Run <code>whoami</code> · My current learning goals</summary>
+<summary>Run <code>whoami</code> · My focus and projects</summary>
 <br>
 <img src="assets/terminal-intro.svg" width="100%" alt="My current focus is agentic AI, harness engineering, MCP servers, multi-agent orchestration and production AI systems.">
 </details>
@@ -40,13 +40,13 @@ With my [Windows MCP server](https://github.com/VarsshanCoder/Custom-Computer-Us
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/projects/varsh-sandbox-mobile.svg">
-  <img src="assets/projects/varsh-sandbox.svg" width="100%" alt="Varsh Sandbox · Planned workspace for isolated agent execution, tool calls and monitoring.">
+  <img src="assets/projects/varsh-sandbox.svg" width="100%" alt="Varsh Sandbox · Workspace design for isolated agent execution, tool calls and monitoring.">
 </picture>
 
 <a href="https://github.com/VarsshanCoder/JARVIS-OS-Agentic-AI-Assistant-for-Android">
 <picture>
   <source media="(max-width: 600px)" srcset="assets/projects/jarvis-mobile.svg">
-  <img src="assets/projects/jarvis.svg" width="100%" alt="JARVIS · Android voice assistant prototype with Kotlin and a Python backend.">
+  <img src="assets/projects/jarvis.svg" width="100%" alt="JARVIS · Android voice assistant with Kotlin and a Python backend.">
 </picture>
 </a>
 
@@ -58,13 +58,13 @@ With my [Windows MCP server](https://github.com/VarsshanCoder/Custom-Computer-Us
 </a>
 
 <details>
-<summary>Project notes and implementation status</summary>
+<summary>Project details and technical decisions</summary>
 
-- **[SWARO](https://github.com/VarsshanCoder/Swaro-Muisc-App)** · The public repository describes the music app under the name Aura Music. My plans include agentic search, recommendations based on listening history, weather-responsive backgrounds, playback, library management and faster streaming. I'm considering TypeScript, Node.js and Supabase alongside Flutter, Dart and AI APIs.
-- **[College LMS](https://github.com/BIHER-LMS/College-LMS)** · In development. I coordinate the project and contribute code. The student, faculty and department head portals include role-based access, assignments, attendance, analytics and AI-assisted learning. The stack includes TypeScript, React, Redux, Tailwind, Node.js, Express, Prisma, PostgreSQL and Supabase.
-- **Varsh Sandbox** · Planned. I want to trace each agent's decisions, tool calls and context changes during a task. I'm considering Electron, TypeScript, Python, MCP and LLM APIs.
-- **[JARVIS](https://github.com/VarsshanCoder/JARVIS-OS-Agentic-AI-Assistant-for-Android)** · The Android prototype includes voice input, wake-word code and a command executor. Desktop control, browser automation and multi-agent task planning are goals.
-- **[Student OS AI](https://github.com/VarsshanCoder/Student-OS-AI)** · In development as ScholarOS. The API includes tutor chat, study plans, flashcards, notes and attendance. I'm exploring assignment assistance, exam preparation and timetable management.
+- **[SWARO](https://github.com/VarsshanCoder/Swaro-Muisc-App)** · The public specification, titled Aura Music, describes how a Flutter client turns a listener's request into a music search and streams the result.
+- **[College LMS](https://github.com/BIHER-LMS/College-LMS)** · I coordinate the project and contribute code. Students, faculty and department heads have separate dashboards for assignments, attendance, analytics and AI-assisted learning. The stack includes TypeScript, React, Redux, Tailwind, Node.js, Express, Prisma, PostgreSQL and Supabase.
+- **Varsh Sandbox** · My workspace design brings tool calls, context changes and execution logs into one timeline so a developer can trace an agent's decisions.
+- **[JARVIS](https://github.com/VarsshanCoder/JARVIS-OS-Agentic-AI-Assistant-for-Android)** · The Kotlin app connects voice input and wake-word detection to a command executor and a Python backend.
+- **[Student OS AI](https://github.com/VarsshanCoder/Student-OS-AI)** · ScholarOS combines tutor chat, study plans, flashcards, notes and attendance in one student workspace.
 
 </details>
 
@@ -82,7 +82,7 @@ Purple outlines mark what I'm learning. The other icons show tools and technique
 </p>
 
 <details>
-<summary>Data, deployment and development tools</summary>
+<summary>Data, deployment and developer tools</summary>
 
 | Area | Used in my work | Learning or exploring |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ My goal is to go from building full-stack products to deploying and maintaining 
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/career-roadmap-mobile.svg">
-  <img src="assets/career-roadmap.svg" width="100%" alt="2026 foundations and product development. Goals for 2027 include agent engineering and evaluation, then production AI and internships in 2028, and forward deployment in 2029.">
+  <img src="assets/career-roadmap.svg" width="100%" alt="2026 full-stack engineering. Goals for 2027 include agent engineering and evaluation, then production AI and internships in 2028, and forward deployment in 2029.">
 </picture>
 
 Longer term, I want to contribute to open-source AI infrastructure and study autonomous reasoning and AGI. I'd love to work on these problems with teams at Google, Microsoft, NVIDIA, OpenAI or Anthropic.
@@ -130,7 +130,7 @@ Longer term, I want to contribute to open-source AI infrastructure and study aut
 <details>
 <summary>Recent public activity and featured repository stats</summary>
 <br>
-<img src="assets/activity.svg" width="100%" alt="Recent public development events and the stars, forks and last push dates for five repositories.">
+<img src="assets/activity.svg" width="100%" alt="Recent public activity and the stars, forks and last push dates for five repositories.">
 
 The calendar and streak use my public GitHub contribution graph. The streak includes today if I've contributed, otherwise it ends yesterday. Language counts use the primary language of each original public repository. The monthly chart includes the current month to date.
 

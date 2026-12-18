@@ -184,12 +184,12 @@ def hero(mobile):
     )
     body += f'<text x="{tx}" y="{ty + 74}" {anchor} fill="{W}" font-size="{54 if mobile else 65}" font-weight="700" letter-spacing="-2.6" style="animation:reveal 1s ease-out">Hey, I’m <tspan fill="url(#ice)">Varsshan</tspan></text>'
     roles = [
-        "Agentic AI Engineer in Progress",
+        "Agentic AI Engineer",
         "Full-Stack Developer",
         "AI Automation Developer",
-        "Future Forward Deployed Engineer",
-        "Building Intelligent Systems",
-        "Exploring Autonomous AI Agents",
+        "MCP Server Developer",
+        "Backend Engineer",
+        "AI Agent Orchestration",
     ]
     css = ""
     for i, role in enumerate(roles):
@@ -232,7 +232,7 @@ def hero(mobile):
     )
     save(
         "hero-banner" + ("-mobile" if mobile else ""),
-        svg(w, h, "Hey, I'm Varsshan · Aspiring agentic AI engineer", body, css),
+        svg(w, h, "Hey, I'm Varsshan · Agentic AI Engineer", body, css),
     )
 
 
@@ -248,8 +248,8 @@ def terminal():
         ("$ current_focus", C),
         ("  Agentic AI · Harness engineering · MCP servers", W),
         ("  Multi-agent orchestration · Production AI systems", W),
-        ("$ career_goal --by 2029", C),
-        ("  Agentic AI Engineer + Forward Deployed Engineer", W),
+        ("$ projects", C),
+        ("  College LMS · Windows MCP Server · JARVIS", W),
     ]
     for i, (s, c) in enumerate(rows):
         y = 85 + i * 29 + (i >= 3) * 12 + (i >= 6) * 12
@@ -265,7 +265,7 @@ def terminal():
             + f' textLength="{len(s) * 12}" lengthAdjust="spacingAndGlyphs" xml:space="preserve" style="transform-box:fill-box;animation:reveal {dur}s steps({len(s)}) {i * 0.8}s both"',
         )
     out += box(34 + len(rows[-1][0]) * 12, 295, 10, 20, 1, G, attrs='class="cursor"')
-    save("terminal-intro", svg(800, 342, "Amirthavarsshan K · Focus and career goals", out))
+    save("terminal-intro", svg(800, 342, "Amirthavarsshan K · Focus and projects", out))
 
 
 # Line icons share a 24-unit grid.
@@ -302,43 +302,43 @@ PROJECTS = [
     (
         "swaro",
         "SWARO",
-        "Design documented",
+        "Music discovery",
         "music",
-        "A music search agent that takes requests in plain English.",
-        "Planned · Listening history, recommendations and weather scenes.",
+        "A design for a music agent that takes requests in plain English.",
+        "The design pairs listening history with personalized suggestions.",
         [("ui", "Flutter / Dart"), ("code", "TypeScript"), ("cpu", "Groq")],
     ),
     (
         "college-lms",
         "College LMS",
-        "In development",
+        "Education",
         "school",
-        "I coordinate development and write code for our college LMS.",
+        "I coordinate the College LMS team and build its web platform.",
         "Student, faculty and HOD dashboards for assignments and attendance.",
         [("ui", "React / Redux"), ("code", "Node.js"), ("db", "PostgreSQL")],
     ),
     (
         "varsh-sandbox",
         "Varsh Sandbox",
-        "Planned",
+        "Agent tools",
         "cube",
-        "A workspace for tracing how agents plan tasks and call tools.",
-        "Design goals · Isolated execution, shared context and monitoring.",
+        "A workspace concept for tracing how agents call tools.",
+        "The design separates task execution from shared context.",
         [("ui", "Electron"), ("code", "Python / TS"), ("network", "MCP")],
     ),
     (
         "jarvis",
         "JARVIS",
-        "Android prototype",
+        "Android",
         "mic",
         "A voice assistant that connects Android commands to a Python API.",
-        "Next · Desktop control, browser tasks and multi-agent planning.",
+        "Voice input, wake-word detection and command execution.",
         [("code", "Kotlin"), ("network", "FastAPI"), ("bot", "CrewAI")],
     ),
     (
         "student-os",
         "Student OS AI",
-        "In development",
+        "Study tools",
         "book",
         "ScholarOS turns course material into notes and flashcards.",
         "Includes tutor chat, attendance tracking and study plans.",
@@ -348,7 +348,7 @@ PROJECTS = [
 
 
 def project(item, mobile):
-    slug, name, state, mark, desc, detail, stack = item
+    slug, name, category, mark, desc, detail, stack = item
     w, h = (560, 282) if mobile else (960, 202)
     cx, cy = (61, 56) if mobile else (101, 101)
     out = dot(cx, cy, cy, "url(#halo)")
@@ -369,8 +369,7 @@ def project(item, mobile):
     x = 122 if mobile else 210
     out += txt(x, 66 if mobile else 54, name, 36, W, 700)
     size = 16
-    color = G if state == "In development" else "#C493FF" if state == "Planned" else C
-    out += txt(w - 28, 62 if mobile else 51, state, size, color, 600, 'text-anchor="end"')
+    out += txt(w - 28, 62 if mobile else 51, category, size, C, 600, 'text-anchor="end"')
     x, y = (25, 124) if mobile else (210, 96)
     for s, c in [(desc, W), (detail, M)]:
         if mobile:
@@ -386,7 +385,7 @@ def project(item, mobile):
             left + 31, h - 28, label, 18, M, 500
         )
     save(
-        "projects/" + slug + ("-mobile" if mobile else ""), svg(w, h, name + " · " + state, out, gap=14)
+        "projects/" + slug + ("-mobile" if mobile else ""), svg(w, h, name + " · " + category, out, gap=14)
     )
 
 
@@ -599,7 +598,7 @@ def architecture():
 def roadmap(year, mobile=False):
     stages = [
         (
-            "Foundations & product development",
+            "Full-stack engineering",
             "Computer science, Python, data structures and algorithms",
             "Full-stack projects, AI APIs, SWARO and College LMS",
         ),

@@ -198,7 +198,7 @@ def activity(repos, events, avatar, mime):
         if len(rows) == 3:
             break
     if not rows:
-        body += txt(30, 110, "No recent public development events in the GitHub feed.", 20, M)
+        body += txt(30, 110, "No recent public events in the GitHub feed.", 20, M)
     for i, (day, verb, name) in enumerate(rows):
         y = 109 + i * 32
         body += txt(30, y, day, 18, M, 400, MONO) + txt(201, y, verb, 20, C) + txt(450, y, name, 20)
