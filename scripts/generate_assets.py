@@ -270,6 +270,7 @@ def terminal():
 
 # Line icons share a 24-unit grid.
 ICONS = {
+    "flame": "M12 2Q21 9 21 15A9 8 0 0 1 3 15Q3 9 8 6L9 11Q13 8 12 2ZM12 13Q6 21 12 22Q18 21 12 13Z",
     "code": "M7 6 1 12 7 18M17 6 23 12 17 18M14 3 10 21",
     "layers": "M2 7 12 2 22 7 12 12ZM2 12 12 17 22 12M2 17 12 22 22 17",
     "cpu": "M5 5H19V19H5ZM9 9H15V15H9ZM9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22",
@@ -390,66 +391,167 @@ def project(item, mobile):
 
 
 def skills():
+    """Render the toolkit from bundled SVG marks and line icons for concepts."""
+    import re
+
     cards = [
         (
             "languages",
             "Languages",
             "code",
-            "Python · TypeScript · JavaScript",
-            "Dart · Kotlin · SQL · C · C++ · Java",
-            "Rust",
+            [
+                ("python", "Python"),
+                ("typescript", "TypeScript"),
+                ("javascript", "JavaScript"),
+                ("dart", "Dart"),
+                ("kotlin", "Kotlin"),
+                ("db", "SQL"),
+                ("c", "C"),
+                ("cplusplus", "C++"),
+                ("java", "Java"),
+                ("rust", "Rust"),
+            ],
+            9,
         ),
         (
             "ai-engineering",
             "AI & machine learning",
             "cpu",
-            "PyTorch · TensorFlow · scikit-learn",
-            "NumPy · pandas · NLP · Hugging Face",
-            "LLM evaluation · Advanced RAG",
+            [
+                ("pytorch", "PyTorch"),
+                ("tensorflow", "TensorFlow"),
+                ("scikitlearn", "scikit-learn"),
+                ("numpy", "NumPy"),
+                ("pandas", "pandas"),
+                ("huggingface", "Hugging Face"),
+                ("chat", "NLP"),
+                ("check", "LLM eval"),
+                ("book", "Adv. RAG"),
+            ],
+            7,
         ),
         (
             "agentic-ai",
             "Agents & automation",
             "bot",
-            "Python MCP servers · Tool calling",
-            "CrewAI · Retrieval · AI agents",
-            "LangGraph · Harness engineering",
+            [
+                ("mcp", "MCP"),
+                ("crewai", "CrewAI"),
+                ("langchain", "LangChain"),
+                ("tool", "Tool calls"),
+                ("book", "Retrieval"),
+                ("bot", "AI agents"),
+                ("langgraph", "LangGraph"),
+                ("network", "Harnesses"),
+            ],
+            6,
         ),
         (
             "infrastructure",
             "Inference",
             "layers",
-            "Groq · Gemini API · OpenAI API",
-            "Generative AI · LLM applications",
-            "Ollama · llama.cpp · vLLM · GGUF",
+            [
+                ("groq", "Groq"),
+                ("gemini", "Gemini API"),
+                ("openai", "OpenAI API"),
+                ("cpu", "LLMs"),
+                ("ollama", "Ollama"),
+                ("code", "llama.cpp"),
+                ("vllm", "vLLM"),
+                ("cube", "GGUF"),
+            ],
+            4,
         ),
         (
             "frontend",
             "Interfaces",
             "ui",
-            "React · Next.js · Redux · Vite",
-            "Tailwind · HTML · CSS · Flutter",
-            "Electron",
+            [
+                ("react", "React"),
+                ("nextjs", "Next.js"),
+                ("redux", "Redux"),
+                ("vitejs", "Vite"),
+                ("tailwindcss", "Tailwind"),
+                ("html5", "HTML"),
+                ("css", "CSS"),
+                ("flutter", "Flutter"),
+                ("electron", "Electron"),
+            ],
+            8,
         ),
         (
             "backend",
             "Backend & data",
             "db",
-            "Node.js · Express · FastAPI · REST",
-            "Prisma · PostgreSQL · Supabase",
-            "Hono · gRPC · Auth0",
+            [
+                ("nodejs", "Node.js"),
+                ("express", "Express"),
+                ("fastapi", "FastAPI"),
+                ("network", "REST"),
+                ("prisma", "Prisma"),
+                ("postgresql", "PostgreSQL"),
+                ("supabase", "Supabase"),
+                ("flame", "Hono"),
+                ("grpc", "gRPC"),
+                ("check", "Auth0"),
+            ],
+            7,
         ),
     ]
-    for slug, name, symbol, l1, l2, nextup in cards:
-        body = (
-            box(22, 19, 44, 44, 13, "#112947") + icon(symbol, 31, 28, 26) + txt(80, 50, name, 24, W, 700)
-        )
-        body += txt(24, 96, l1, 21) + txt(24, 126, l2, 21)
-        body += path("M24 145H396", "#273957", 1) + txt(
-            24, 173, "EXPLORING", 14, "#CA97FF", 600, MONO + ' letter-spacing="2"'
-        )
-        body += txt(24, 201, nextup, 20, M)
-        save("skills/" + slug, svg(420, 224, name, body, gap=9))
+    for slug, name, symbol, items, known in cards:
+        body = icon(symbol, 23, 20, 25) + txt(61, 41, name, 24, W, 700)
+        body += path("M23 60H437", "#263754", 1)
+        first = (len(items) + 1) // 2
+        for idx, (key, label) in enumerate(items):
+            row, col = divmod(idx, first)
+            count = len(items) - first if row else first
+            x, y = 230 + (col - (count - 1) / 2) * (436 / count), 101 + row * 90
+            study = idx >= known
+            body += box(
+                x - 26,
+                y - 26,
+                52,
+                52,
+                14,
+                "#201831" if study else "#122039",
+                "#B582FF" if study else "#283B57",
+                'stroke-width="1.6"',
+            )
+            if key in ICONS:
+                body += icon(key, x - 15, y - 15, 30, "#D2AEFF" if study else C)
+            else:
+                raw = (ROOT / "scripts" / "icons" / f"{key}.svg").read_text(encoding="utf8")
+                raw = raw.replace("currentColor", "#FF815E" if key == "groq" else W)
+                raw = (
+                    raw.replace("#47848f", "#9FE6FF")
+                    .replace("#0074BD", "#57C8FF")
+                    .replace("#461816", "#E04E38")
+                )
+                raw = re.sub(r'(<svg\b[^>]*?) (?:height|width)="[^"]+"', r"\1", raw, count=1)
+                raw = re.sub(r'(<svg\b[^>]*?) (?:height|width)="[^"]+"', r"\1", raw, count=1)
+                if key in {"express", "rust"}:
+                    raw = raw.replace("<svg ", '<svg fill="#F0F6FC" ', 1)
+                if key in {"prisma", "pandas", "langchain", "langgraph"}:
+                    raw = re.sub(r"#[0123][0-9a-fA-F]{5}\b", "#C5DDF7", raw)
+                for ident in re.findall(r'\bid="([^"]+)"', raw):
+                    raw = (
+                        raw.replace(f'id="{ident}"', f'id="{key}-{ident}"')
+                        .replace(f"#{ident})", f"#{key}-{ident})")
+                        .replace(f'="#{ident}"', f'="#{key}-{ident}"')
+                    )
+                body += raw[raw.index("<svg ") :].replace(
+                    "<svg ", f'<svg x="{x - 17}" y="{y - 17}" width="34" height="34" ', 1
+                )
+            body += txt(
+                x,
+                y + 46,
+                label,
+                14 if len(label) > 9 else 15,
+                "#D6B6FF" if study else W,
+                500,
+                'text-anchor="middle"',
+            )
+        save("skills/" + slug, svg(460, 258, name, body, gap=10))
 
 
 def architecture():

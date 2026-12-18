@@ -70,12 +70,12 @@ With my [Windows MCP server](https://github.com/VarsshanCoder/Custom-Computer-Us
 
 ## My toolkit
 
-The first two lines on each card show tools I've used. The last line shows what I'm studying.
+Purple outlines mark what I'm learning. The other icons show tools and techniques I've used.
 
 <p align="center">
   <img src="assets/skills/languages.svg" width="405" alt="Python, TypeScript, JavaScript, Dart, Kotlin, SQL, C, C++ and Java. Exploring Rust.">
   <img src="assets/skills/ai-engineering.svg" width="405" alt="PyTorch, TensorFlow, scikit-learn, NumPy, pandas, NLP and Hugging Face. Exploring LLM evaluation and advanced RAG.">
-  <img src="assets/skills/agentic-ai.svg" width="405" alt="MCP, tool calls, AI agents, CrewAI and retrieval. Exploring LangGraph and harness engineering.">
+  <img src="assets/skills/agentic-ai.svg" width="405" alt="MCP, tool calls, AI agents, CrewAI, LangChain and retrieval. Exploring LangGraph and harness engineering.">
   <img src="assets/skills/infrastructure.svg" width="405" alt="Groq, Gemini and OpenAI APIs. Exploring Ollama, llama.cpp, vLLM and GGUF.">
   <img src="assets/skills/frontend.svg" width="405" alt="React, Next.js, Redux, Vite, Tailwind, HTML, CSS and Flutter. Exploring Electron.">
   <img src="assets/skills/backend.svg" width="405" alt="Node.js, Express, FastAPI, REST, Prisma, PostgreSQL and Supabase. Exploring Hono, gRPC and Auth0.">
